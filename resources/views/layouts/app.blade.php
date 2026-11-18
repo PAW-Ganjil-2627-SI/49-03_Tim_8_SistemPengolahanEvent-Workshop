@@ -42,6 +42,17 @@
         }
         .menu a { color: var(--primary-soft); font-size: .92rem; font-weight: 600; }
         .menu a:hover, .portfolio:hover { color: var(--accent); }
+        .menu-button {
+            padding: 0;
+            border: 0;
+            color: var(--primary-soft);
+            background: transparent;
+            font: inherit;
+            font-size: .92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .menu-button:hover { color: var(--accent); }
         .container { width: min(1100px, 90%); margin: 40px auto 60px; }
         .button {
             display: inline-block;
@@ -98,8 +109,16 @@
 
     <nav class="menu" aria-label="Navigasi utama">
         <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('speakers.index') }}">Daftar Pembicara</a>
-        <a href="{{ route('speakers.create') }}">Tambah Pembicara</a>
+        @if (auth()->user()?->is_admin)
+            <a href="{{ route('speakers.index') }}">Daftar Pembicara</a>
+            <a href="{{ route('speakers.create') }}">Tambah Pembicara</a>
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="menu-button">Keluar</button>
+            </form>
+        @else
+            <a href="{{ route('admin.login') }}">Login Admin</a>
+        @endif
     </nav>
 
     <main class="container">
