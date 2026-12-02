@@ -42,7 +42,7 @@
                 <input type="radio" id="regular" name="kategori_tiket" value="Regular" {{ $kat == 'Regular' ? 'checked' : '' }}>
                 <label for="regular">
                     <strong>Regular - Rp 100.000</strong><br>
-                    <small>Fasilitas: Akses Seminar, E-Sertifikat</small>
+                    <small>Fasilitas: Akses Seminar, E-Sertifikat, Recording Materi</small>
                 </label>
             </p>
             <p>
