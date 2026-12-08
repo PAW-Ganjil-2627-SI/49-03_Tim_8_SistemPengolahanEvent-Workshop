@@ -11,7 +11,7 @@ class EnsureUserIsAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()) {
-            return redirect()->route('admin.login');
+            return redirect()->route('login');
         }
 
         $user = $request->user();

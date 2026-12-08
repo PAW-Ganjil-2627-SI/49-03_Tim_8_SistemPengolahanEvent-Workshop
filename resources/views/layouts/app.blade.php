@@ -108,24 +108,21 @@
     </header>
 
     <nav class="menu" aria-label="Navigasi utama">
-        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('home') }}">Master Event</a>
+        <a href="{{ route('events.tampil') }}">Data Event</a>
+        <a href="{{ route('speakers.home') }}">Pembicara</a>
         <a href="{{ route('peserta.index') }}">Data Peserta</a>
         @if (auth()->user()?->is_admin || auth()->user()?->role === 'admin')
-            <a href="{{ route('speakers.index') }}">Daftar Pembicara</a>
+            <a href="{{ route('speakers.index') }}">Kelola Pembicara</a>
             <a href="{{ route('speakers.create') }}">Tambah Pembicara</a>
-            <form action="{{ route('admin.logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="menu-button">Keluar</button>
-            </form>
-        @elseif (auth()->check())
-            <a href="{{ route('admin.login') }}">Login Admin</a>
+        @endif
+        @if (auth()->check())
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="menu-button">Keluar</button>
             </form>
         @else
-            <a href="{{ route('login') }}">Login Peserta</a>
-            <a href="{{ route('admin.login') }}">Login Admin</a>
+            <a href="{{ route('login') }}">Login</a>
         @endif
     </nav>
 

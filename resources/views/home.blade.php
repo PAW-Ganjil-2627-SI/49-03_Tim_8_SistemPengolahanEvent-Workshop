@@ -24,7 +24,8 @@
         </article>
         <article class="panel">
             <h3>03. Peserta</h3>
-            <p>Di sini nanti bisa ditambahkan fitur untuk menyimpan data peserta.</p>
+            <p>Kelola data biodata peserta event dan workshop.</p>
+            <a href="{{ route('peserta.index') }}" class="button">Lihat Peserta</a>
         </article>
     </div>
 @endsection
