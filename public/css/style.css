@@ -107,7 +107,7 @@ label[for="jumlah"] {
     font-size: 14px;
 }
 
-input[type="number"] {
+input[type="number"], input[type="text"] {
     border: 1px solid #ced4da;
     width: 100%;
     border-radius: 8px;
@@ -118,7 +118,7 @@ input[type="number"] {
     transition: border-color 0.2s;
 }
 
-input[type="number"]:focus {
+input[type="number"]:focus, input[type="text"]:focus {
     border-color: #4a90e2;
 }
 
@@ -213,7 +213,7 @@ button[type="reset"]:hover {
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    max-width: 600px;
+    max-width: 780px;
     width: 100%;
     margin-top: 20px;
 }
@@ -235,15 +235,39 @@ th {
     background-color: #f8f9fa; 
 }
 
+form.form-inline {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    width: auto;
+    max-width: none;
+    display: inline-block;
+}
+
+.aksi-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .btn-act {
-    padding: 4px 8px;
+    padding: 5px 10px;
     text-decoration: none;
     border-radius: 4px;
     font-size: 12px;
     font-weight: bold;
     color: white;
+    display: inline-block;
+    width: auto;
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
 }
 
 .btn-edit { background-color: #f39c12; }
-.btn-delete { background-color: #e74c3c; }
+.btn-edit:hover { background-color: #d68910; }
+.btn-delete, button[type="submit"].btn-delete { background-color: #e74c3c; margin-top: 0; }
+.btn-delete:hover, button[type="submit"].btn-delete:hover { background-color: #c0392b; }
 .btn-bayar { background-color: #2ecc71; }
+.btn-bayar:hover { background-color: #27ae60; }

@@ -1,3 +1,6 @@
+{{-- View tiket.blade.php: Halaman utama setelah login.
+     - Jika role Admin: kelola semua pesanan user (Edit/Hapus) & link ke Kelola Kategori Tiket.
+     - Jika role User : form beli tiket (dari database) & daftar pesanan milik user sendiri. --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,9 +12,12 @@
 <body>
     <p>
         Login sebagai: <b>{{ Auth::user()->username ?? Auth::user()->name }}</b> ({{ Auth::user()->role }})
-        <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+        @if(Auth::user()->isAdmin())
+            | <a href="{{ route('kategori.index') }}">Kelola Kategori Tiket</a>
+        @endif
+        <form method="POST" action="{{ route('logout') }}" class="form-inline">
             @csrf
-            <button type="submit">Logout</button>
+            <button type="submit" class="btn-act btn-delete">Logout</button>
         </form>
     </p>
 
@@ -19,96 +25,174 @@
         <p style="color: green;">{{ session('success') }}</p>
     @endif
 
-    <h1>{{ $editData ? 'Edit Pemesanan Tiket' : 'Pendaftaran Event Masterclass' }}</h1>
-    <p>Silakan {{ $editData ? 'ubah pilihan tiket kamu' : 'pilih kategori tiket yang ingin kamu beli' }} di bawah ini:</p>
+    @if(session('error'))
+        <p style="color: red;">{{ session('error') }}</p>
+    @endif
 
-    <form method="POST" action="{{ $editData ? route('tiket.update', $editData->id) : route('tiket.store') }}">
-        @csrf
-        @if($editData)
-            @method('PUT')
-        @endif
+    @if(Auth::user()->isAdmin())
+        {{-- ================= JALUR ADMIN ================= --}}
+        <h1>{{ $editData ? 'Edit Pemesanan Tiket' : 'Panel Admin - Kelola Tiket & Pemesanan' }}</h1>
+        <p>
+            {{ $editData ? 'Ubah data pemesanan milik user di bawah ini.' : 'Admin mengelola kategori tiket (harga, kuota, benefit) dan memantau semua pemesanan user.' }}
+        </p>
 
-        <fieldset>
-            <legend><b>Pilihan Kategori Tiket & Benefit</b></legend>
-            @php $kat = $editData->kategori_tiket ?? ''; @endphp
+        @if(!$editData)
             <p>
-                <input type="radio" id="early_bird" name="kategori_tiket" value="Early Bird" required {{ $kat == 'Early Bird' ? 'checked' : '' }}>
-                <label for="early_bird">
-                    <strong>Early Bird - Rp 50.000</strong><br>
-                    <small>Fasilitas: Akses Seminar, E-Sertifikat, Recording Materi</small>
-                </label>
+                <a href="{{ route('kategori.index') }}" class="btn-act btn-bayar" style="padding: 8px 16px; text-decoration: none;">
+                    + Kelola Kategori Tiket
+                </a>
             </p>
-            <p>
-                <input type="radio" id="regular" name="kategori_tiket" value="Regular" {{ $kat == 'Regular' ? 'checked' : '' }}>
-                <label for="regular">
-                    <strong>Regular - Rp 100.000</strong><br>
-                    <small>Fasilitas: Akses Seminar, E-Sertifikat, Recording Materi</small>
-                </label>
-            </p>
-            <p>
-                <input type="radio" id="vip" name="kategori_tiket" value="VIP" {{ $kat == 'VIP' ? 'checked' : '' }}>
-                <label for="vip">
-                    <strong>VIP - Rp 250.000</strong><br>
-                    <small>Fasilitas: Kursi Baris Depan, Q&A Eksklusif, Lunch</small>
-                </label>
-            </p>
-        </fieldset>
-
-        <label for="jumlah">Jumlah Tiket:</label><br>
-        <input type="number" id="jumlah" name="jumlah_tiket" min="1" max="5" value="{{ $editData->jumlah_tiket ?? 1 }}">
-        <br><br>
-
-        <button type="submit">{{ $editData ? 'Simpan Perubahan' : 'Lanjut ke Pembayaran' }}</button>
-        @if($editData)
-            <a href="{{ route('tiket.index') }}" class="btn-kembali">Batal Edit</a>
         @else
-            <button type="reset">Reset Pilihan</button>
+            <form method="POST" action="{{ route('tiket.update', $editData->id) }}">
+                @csrf
+                @method('PUT')
+
+                <fieldset>
+                    <legend><b>Ubah Kategori Tiket</b></legend>
+                    @php $selectedId = $editData->kategori_tiket_id ?? null; @endphp
+                    @forelse ($kategoris as $k)
+                        <p>
+                            <input type="radio"
+                                id="kategori_{{ $k->id }}"
+                                name="kategori_tiket_id"
+                                value="{{ $k->id }}"
+                                required
+                                {{ $selectedId == $k->id ? 'checked' : '' }}
+                                {{ $k->kuota <= 0 && $selectedId != $k->id ? 'disabled' : '' }}>
+                            <label for="kategori_{{ $k->id }}">
+                                <strong>{{ $k->nama_kategori }} - Rp {{ number_format($k->harga, 0, ',', '.') }}</strong>
+                                (Sisa Kuota: {{ $k->kuota }})<br>
+                                <small>Fasilitas: {{ $k->benefit }}</small>
+                            </label>
+                        </p>
+                    @empty
+                        <p>Belum ada kategori tiket tersedia.</p>
+                    @endforelse
+                </fieldset>
+
+                <label for="jumlah">Jumlah Tiket:</label><br>
+                <input type="number" id="jumlah" name="jumlah_tiket" min="1" max="5" value="{{ $editData->jumlah_tiket ?? 1 }}">
+                <br><br>
+
+                <button type="submit">Simpan Perubahan</button>
+                <a href="{{ route('tiket.index') }}" class="btn-kembali">Batal Edit</a>
+            </form>
         @endif
-    </form>
 
-    <div class="tabel-container">
-        <h3>Daftar Pesanan</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Tiket</th>
-                    <th>Jumlah</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($pemesanans as $row)
+        <div class="tabel-container">
+            <h3>Daftar Semua Pemesanan User</h3>
+            <table>
+                <thead>
                     <tr>
-                        <td>{{ $row->kategori_tiket }}</td>
-                        <td>{{ $row->jumlah_tiket }}</td>
-                        <td>Rp {{ number_format($row->total_harga, 0, ',', '.') }}</td>
-                        <td><strong>{{ $row->status_pembayaran }}</strong></td>
-                        <td>
-                            @if ($row->status_pembayaran == 'Pending')
-                                <a href="{{ route('pembayaran.show', $row->id) }}" class="btn-act btn-bayar">Bayar</a>
-                            @endif
-
-                            @if(Auth::user()->role === 'admin')
-                                <a href="{{ route('tiket.index', ['edit' => $row->id]) }}" class="btn-act btn-edit">Edit</a>
-                                <form action="{{ route('tiket.destroy', $row->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-act btn-delete"
-                                        style="width:auto; padding:4px 8px;"
-                                        onclick="return confirm('Hapus pesanan ini?')">Hapus</button>
-                                </form>
-                            @endif
-                        </td>
+                        <th>Pembeli</th>
+                        <th>Tiket</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
+                </thead>
+                <tbody>
+                    @forelse ($pemesanans as $row)
+                        <tr>
+                            <td>{{ $row->user->username ?? $row->user->name ?? 'User Lama' }}</td>
+                            <td>{{ $row->kategori_tiket }}</td>
+                            <td>{{ $row->jumlah_tiket }}</td>
+                            <td>Rp {{ number_format($row->total_harga, 0, ',', '.') }}</td>
+                            <td><strong>{{ $row->status_pembayaran }}</strong></td>
+                            <td>
+                                <div class="aksi-group">
+                                    <a href="{{ route('tiket.index', ['edit' => $row->id]) }}" class="btn-act btn-edit">Edit</a>
+                                    <form action="{{ route('tiket.destroy', $row->id) }}" method="POST" class="form-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-act btn-delete"
+                                            onclick="return confirm('Hapus pesanan ini?')">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align:center;">Belum ada pemesanan dari user.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+    @else
+        {{-- ================= JALUR USER / PELANGGAN ================= --}}
+        <h1>Pendaftaran Event Masterclass</h1>
+        <p>Silakan pilih kategori tiket yang ingin kamu beli di bawah ini:</p>
+
+        <form method="POST" action="{{ route('tiket.store') }}">
+            @csrf
+
+            <fieldset>
+                <legend><b>Pilihan Kategori Tiket & Benefit</b></legend>
+                @forelse ($kategoris as $k)
+                    <p>
+                        <input type="radio"
+                            id="kategori_{{ $k->id }}"
+                            name="kategori_tiket_id"
+                            value="{{ $k->id }}"
+                            required
+                            {{ $k->kuota <= 0 ? 'disabled' : '' }}>
+                        <label for="kategori_{{ $k->id }}">
+                            <strong>{{ $k->nama_kategori }} - Rp {{ number_format($k->harga, 0, ',', '.') }}</strong>
+                            (Sisa Kuota: {{ $k->kuota }})<br>
+                            <small>Fasilitas: {{ $k->benefit }}</small>
+                        </label>
+                    </p>
                 @empty
-                    <tr>
-                        <td colspan="5" style="text-align:center;">Belum ada pemesanan.</td>
-                    </tr>
+                    <p>Belum ada kategori tiket tersedia.</p>
                 @endforelse
-            </tbody>
-        </table>
-    </div>
+            </fieldset>
+
+            <label for="jumlah">Jumlah Tiket:</label><br>
+            <input type="number" id="jumlah" name="jumlah_tiket" min="1" max="5" value="1">
+            <br><br>
+
+            <button type="submit">Lanjut ke Pembayaran</button>
+            <button type="reset">Reset Pilihan</button>
+        </form>
+
+        <div class="tabel-container">
+            <h3>Daftar Pesanan Saya</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiket</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($pemesanans as $row)
+                        <tr>
+                            <td>{{ $row->kategori_tiket }}</td>
+                            <td>{{ $row->jumlah_tiket }}</td>
+                            <td>Rp {{ number_format($row->total_harga, 0, ',', '.') }}</td>
+                            <td><strong>{{ $row->status_pembayaran }}</strong></td>
+                            <td>
+                                @if ($row->status_pembayaran == 'Pending')
+                                    <a href="{{ route('pembayaran.show', $row->id) }}" class="btn-act btn-bayar">Bayar</a>
+                                @else
+                                    <a href="{{ route('pembayaran.show', $row->id) }}" class="btn-act btn-edit">Detail</a>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" style="text-align:center;">Kamu belum memiliki pemesanan.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    @endif
 </body>
 </html>

@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * Model User: mewakili tabel `users` untuk akun login (role: 'admin' atau 'user').
+ */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
@@ -35,5 +38,10 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function pemesanans()
+    {
+        return $this->hasMany(Pemesanan::class, 'user_id');
     }
 }
