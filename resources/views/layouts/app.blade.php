@@ -109,14 +109,22 @@
 
     <nav class="menu" aria-label="Navigasi utama">
         <a href="{{ route('home') }}">Home</a>
-        @if (auth()->user()?->is_admin)
+        <a href="{{ route('peserta.index') }}">Data Peserta</a>
+        @if (auth()->user()?->is_admin || auth()->user()?->role === 'admin')
             <a href="{{ route('speakers.index') }}">Daftar Pembicara</a>
             <a href="{{ route('speakers.create') }}">Tambah Pembicara</a>
             <form action="{{ route('admin.logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="menu-button">Keluar</button>
             </form>
+        @elseif (auth()->check())
+            <a href="{{ route('admin.login') }}">Login Admin</a>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="menu-button">Keluar</button>
+            </form>
         @else
+            <a href="{{ route('login') }}">Login Peserta</a>
             <a href="{{ route('admin.login') }}">Login Admin</a>
         @endif
     </nav>

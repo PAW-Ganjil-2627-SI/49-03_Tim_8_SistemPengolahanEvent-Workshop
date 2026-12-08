@@ -66,6 +66,9 @@
 
                         <button type="submit" class="btn btn-primary w-100">Masuk</button>
                     </form>
+                    <div class="text-center mt-3">
+                        <a href="{{ route('home') }}" class="text-decoration-none small">&larr; Kembali ke Home</a>
+                    </div>
                 </div>
             </div>
         </div>

@@ -14,7 +14,8 @@ class EnsureUserIsAdmin
             return redirect()->route('admin.login');
         }
 
-        abort_unless($request->user()->is_admin, 403, 'Akses hanya untuk admin.');
+        $user = $request->user();
+        abort_unless($user->is_admin || $user->role === 'admin', 403, 'Akses hanya untuk admin.');
 
         return $next($request);
     }

@@ -24,6 +24,7 @@ class AdminSeeder extends Seeder
         $admin->name = $name;
         $admin->password = $password;
         $admin->is_admin = true;
+        $admin->role = 'admin';
         $admin->save();
     }
 }

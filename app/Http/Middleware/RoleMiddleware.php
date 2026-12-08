@@ -22,7 +22,10 @@ class RoleMiddleware
         }
 
         
-        if (!in_array(Auth::user()->role, $roles)) {
+        $user = Auth::user();
+        $isAdminAllowed = in_array('admin', $roles) && $user->is_admin;
+
+        if (! $isAdminAllowed && ! in_array($user->role, $roles)) {
             abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
         }
 

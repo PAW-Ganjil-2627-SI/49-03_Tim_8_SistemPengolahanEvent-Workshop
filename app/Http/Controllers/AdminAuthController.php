@@ -13,7 +13,8 @@ class AdminAuthController extends Controller
 {
     public function create(): View|RedirectResponse
     {
-        if (Auth::user()?->is_admin) {
+        $user = Auth::user();
+        if ($user && ($user->is_admin || $user->role === 'admin')) {
             return redirect()->route('speakers.index');
         }
 
@@ -36,11 +37,21 @@ class AdminAuthController extends Controller
                 ->setStatusCode(429);
         }
 
-        if (! Auth::attempt([...$credentials, 'is_admin' => true])) {
+        if (! Auth::attempt($credentials)) {
             RateLimiter::hit($key, 60);
 
             return back()
                 ->withErrors(['email' => 'Email atau password admin tidak sesuai.'])
+                ->onlyInput('email');
+        }
+
+        $user = Auth::user();
+        if (! $user->is_admin && $user->role !== 'admin') {
+            Auth::logout();
+            RateLimiter::hit($key, 60);
+
+            return back()
+                ->withErrors(['email' => 'Akun ini bukan akun admin.'])
                 ->onlyInput('email');
         }
 
