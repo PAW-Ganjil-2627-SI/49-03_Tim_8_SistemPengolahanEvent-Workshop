@@ -20,7 +20,6 @@ class Event extends Model
         'gambar',
     ];
 
-    // Compatibility accessors for legacy native field names
     public function getJudulEventAttribute(): ?string
     {
         return $this->judul;

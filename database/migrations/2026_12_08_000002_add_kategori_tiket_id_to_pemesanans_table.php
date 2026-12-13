@@ -4,7 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-// Migration: menambah foreign key `kategori_tiket_id` di tabel `pemesanans` agar berelasi ke `kategori_tikets`
 return new class extends Migration
 {
     public function up(): void

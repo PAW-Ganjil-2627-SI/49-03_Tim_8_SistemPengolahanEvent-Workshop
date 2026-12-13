@@ -8,10 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //role default user, enum cuman boleh diisi user atau admin
-            $table->enum('role', ['user', 'admin'])->default('user')->after('email');
-        });
+        if (! Schema::hasColumn('users', 'role')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->enum('role', ['user', 'admin'])->default('user')->after('email');
+            });
+        }
     }
 
     public function down(): void

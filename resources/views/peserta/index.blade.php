@@ -18,34 +18,24 @@
 <body class="bg-gray-200 min-h-screen flex items-center justify-center p-4 sm:p-8">
 
     <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg overflow-hidden my-auto">
-        
+
         <div class="bg-blue-400 p-6 text-center">
             <h1 class="text-2xl sm:text-3xl font-bold text-white">List Peserta</h1>
         </div>
 
         <div class="p-6 sm:p-8">
-            
+
             <div class="flex flex-wrap justify-between items-center gap-4 bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
                 <span class="text-gray-700 text-sm sm:text-base">
-                    Halo, <strong>{{ Auth::user()->name }}</strong> 
+                    Halo, <strong>{{ Auth::user()->name }}</strong>
                     <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full ml-1">{{ Auth::user()->role ?? (Auth::user()->is_admin ? 'admin' : 'user') }}</span>
                 </span>
-                <div class="flex items-center gap-2">
-                    <a href="{{ route('home') }}" class="bg-gray-200 hover:bg-gray-300 transition px-3 py-2 rounded-lg text-gray-800 text-sm font-medium">
-                        Home
-                    </a>
-                    @if (Auth::user()->is_admin || Auth::user()->role === 'admin')
-                        <a href="{{ route('speakers.index') }}" class="bg-blue-600 hover:bg-blue-700 transition px-3 py-2 rounded-lg text-white text-sm font-medium">
-                            Pembicara
-                        </a>
-                    @endif
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded-lg text-white text-sm font-medium shadow-sm">
-                            Logout
-                        </button>
-                    </form>
-                </div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded-lg text-white text-sm font-medium shadow-sm">
+                        Logout
+                    </button>
+                </form>
             </div>
 
             @if (session('success'))
@@ -80,11 +70,6 @@
                                            class="text-blue-600 hover:text-blue-800 hover:underline font-medium">
                                             Detail
                                         </a>
-                                        
-                                        {{-- <a href="{{ route('peserta.edit', $p->id) }}"
-                                           class="text-amber-600 hover:text-amber-800 hover:underline font-medium">
-                                            Edit
-                                        </a> --}}
 
                                         <form action="{{ route('peserta.destroy', $p->id) }}"
                                               method="POST"
@@ -120,5 +105,5 @@
         </div>
     </div>
 
-</body> 
+</body>
 </html>

@@ -1,4 +1,4 @@
-{{-- View pembayaran.blade.php (khusus User): Pilih metode bayar (VA/QRIS), generate kode, lalu konfirmasi pembayaran agar status jadi Berhasil. --}}
+
 <!DOCTYPE html>
 <html lang="id">
 <head>

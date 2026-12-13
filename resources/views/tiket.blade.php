@@ -1,6 +1,4 @@
-{{-- View tiket.blade.php: Halaman utama setelah login.
-     - Jika role Admin: kelola semua pesanan user (Edit/Hapus) & link ke Kelola Kategori Tiket.
-     - Jika role User : form beli tiket (dari database) & daftar pesanan milik user sendiri. --}}
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -30,7 +28,7 @@
     @endif
 
     @if(Auth::user()->isAdmin())
-        {{-- ================= JALUR ADMIN ================= --}}
+
         <h1>{{ $editData ? 'Edit Pemesanan Tiket' : 'Panel Admin - Kelola Tiket & Pemesanan' }}</h1>
         <p>
             {{ $editData ? 'Ubah data pemesanan milik user di bawah ini.' : 'Admin mengelola kategori tiket (harga, kuota, benefit) dan memantau semua pemesanan user.' }}
@@ -122,7 +120,7 @@
         </div>
 
     @else
-        {{-- ================= JALUR USER / PELANGGAN ================= --}}
+
         <h1>Pendaftaran Event Masterclass</h1>
         <p>Silakan pilih kategori tiket yang ingin kamu beli di bawah ini:</p>
 

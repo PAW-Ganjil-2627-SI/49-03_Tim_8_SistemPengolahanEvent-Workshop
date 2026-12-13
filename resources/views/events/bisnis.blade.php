@@ -8,9 +8,9 @@
 <body>
 
     <h1>Master Event</h1>
-    
+
     <p>Berikut adalah detail event pilihan untuk Anda.</p>
-    
+
     <h2>Judul Event</h2>
 
     <div>
@@ -18,13 +18,13 @@
     </div>
 
     <p>Start from Zero with Us: Bisnis untuk Gen Z</p>
-    
+
     <h2>Kategori</h2>
     <p>Bisnis</p>
 
     <h2>Deskripsi Event</h2>
     <p>Pelajari dari nol bagaimana memulai bisnis di era digital.</p>
-    
+
     <h2>Silabus</h2>
     <p>1. Bisnis di Era Digital<br>2. Perancangan Bisnis<br>3. Company Profile</p>
 
@@ -37,7 +37,6 @@
 
     <p></p>
 
-    <!-- Navigasi Halaman -->
     <a href="{{ route('events.index') }}">
         <button type="button">Page 1</button>
     </a>

@@ -5,7 +5,7 @@
   <title>Data Event - Database</title>
   <link rel="stylesheet" href="{{ asset('css/Warna Event.css') }}">
   <style>
-    /* Desain tabel yang simpel dan bersih */
+    
     table {
       width: 100%;
       border-collapse: collapse;
@@ -56,6 +56,8 @@
 
   @if (session('status') == 'sukses')
     <p class="pesan">Data event berhasil disimpan ke database!</p>
+  @elseif (session('status') == 'update')
+    <p class="pesan">Data event berhasil diperbarui!</p>
   @elseif (session('status') == 'hapus')
     <p class="pesan">Data event berhasil dihapus dari database!</p>
   @elseif (session('error'))
@@ -84,6 +86,7 @@
           <td>{!! nl2br(e($event->silabus)) !!}</td>
           <td>{{ $event->durasi }}</td>
           <td>
+            <a href="{{ route('events.edit', $event->id) }}" style="color:#1d4ed8; font-weight:bold; text-decoration:none; margin-right:8px;">Edit</a>
             <form action="{{ route('events.destroy', $event->id) }}" method="POST" onsubmit="return confirm('Hapus data ini?');" style="display:inline;">
               @csrf
               @method('DELETE')
@@ -99,7 +102,6 @@
     </tbody>
   </table>
 
-  <!-- Navigasi Halaman Sama Seperti Halaman Lain -->
   <a href="{{ route('events.index') }}">
       <button type="button">Page 1</button>
   </a>

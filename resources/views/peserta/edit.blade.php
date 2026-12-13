@@ -30,7 +30,7 @@
             </ul>
         </div>
     @endif
-    
+
 <div class="" style="width: 90%; margin-left: 5%;">
     <form action="{{ route('peserta.update', $peserta->id) }}" method="POST">
         @csrf
@@ -73,10 +73,6 @@
             Simpan Perubahan
         </button>
 
-        {{-- <a href="{{ route('peserta.show', $peserta->id) }}"
-           class="ml-3 text-blue-600 underline">
-            Batal
-        </a> --}}
     </form>
 </div>
 

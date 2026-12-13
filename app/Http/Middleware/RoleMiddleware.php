@@ -9,19 +9,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  string  ...$roles
-     */
+
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        // Pastikan user sudah login
+
         if (!Auth::check()) {
             return redirect()->route('login');
         }
 
-        
         $user = Auth::user();
         $isAdminAllowed = in_array('admin', $roles) && $user->is_admin;
 

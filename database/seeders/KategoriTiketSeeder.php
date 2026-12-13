@@ -5,9 +5,6 @@ namespace Database\Seeders;
 use App\Models\KategoriTiket;
 use Illuminate\Database\Seeder;
 
-/**
- * Seeder KategoriTiketSeeder: mengisi data awal 3 tipe tiket (Early Bird, Regular, VIP) ke database.
- */
 class KategoriTiketSeeder extends Seeder
 {
     public function run(): void

@@ -41,7 +41,6 @@
         <div class="text-center mt-6">
             <img src="{{ asset('images/profile.png') }}" alt="Avatar" class="rounded-[50%] w-20 mx-auto" />
 
-
             <div class="w-[90%] ml-[5%] mt-5">
                 <table>
                     <tr>
@@ -70,13 +69,6 @@
                     </tr>
                 </table>
 
-
-                {{-- <p><strong>Nama:</strong> {{ $peserta->nama }}</p>
-        <p><strong>Tempat, Tanggal Lahir:</strong> {{ $peserta->ttl }}</p>
-        <p><strong>Asal:</strong> {{ $peserta->asal }}</p>
-        <p><strong>Nomor Telepon:</strong> {{ $peserta->nomor }}</p>
-        <p><strong>Email:</strong> {{ $peserta->email }}</p>
-        <p><strong>Gender:</strong> {{ $peserta->gender }}</p> --}}
             </div>
 
             <div class="mt-6 flex">

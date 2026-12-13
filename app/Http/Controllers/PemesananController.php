@@ -7,14 +7,9 @@ use App\Models\Pemesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-/**
- * Controller PemesananController:
- * Mengatur alur pemesanan tiket (user) & pengelolaan semua pesanan (admin),
- * termasuk pengecekan kuota otomatis serta alur generate & konfirmasi pembayaran.
- */
 class PemesananController extends Controller
 {
-    // READ: menampilkan halaman utama sesuai role (admin = semua pesanan, user = pesanan sendiri)
+
     public function index(Request $request)
     {
         $user = Auth::user();
@@ -22,7 +17,7 @@ class PemesananController extends Controller
         $editData = null;
 
         if ($user->isAdmin()) {
-            // Admin melihat semua pemesanan dari seluruh user
+
             $pemesanans = Pemesanan::with(['kategoriTiket', 'user'])
                 ->orderBy('id', 'desc')
                 ->get();
@@ -31,7 +26,7 @@ class PemesananController extends Controller
                 $editData = Pemesanan::find($request->query('edit'));
             }
         } else {
-            // User hanya melihat pemesanan miliknya sendiri
+
             $pemesanans = Pemesanan::with('kategoriTiket')
                 ->where('user_id', $user->id)
                 ->orderBy('id', 'desc')
@@ -41,7 +36,6 @@ class PemesananController extends Controller
         return view('tiket', compact('pemesanans', 'kategoris', 'editData'));
     }
 
-    // CREATE (khusus user): memvalidasi kuota, menyimpan pesanan baru, dan mengurangi kuota kategori
     public function store(Request $request)
     {
         if (Auth::user()->isAdmin()) {
@@ -76,7 +70,6 @@ class PemesananController extends Controller
         return redirect()->route('pembayaran.show', $pemesanan->id);
     }
 
-    // UPDATE (khusus admin): mengubah kategori/jumlah tiket pesanan dan menyesuaikan kuota
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -88,7 +81,6 @@ class PemesananController extends Controller
         $kategoriBaru = KategoriTiket::findOrFail($request->kategori_tiket_id);
         $jumlahBaru = (int) $request->jumlah_tiket;
 
-        // Kembalikan kuota lama terlebih dahulu jika sebelumnya terhubung ke kategori
         if ($pemesanan->kategori_tiket_id) {
             KategoriTiket::where('id', $pemesanan->kategori_tiket_id)
                 ->increment('kuota', $pemesanan->jumlah_tiket);
@@ -96,7 +88,7 @@ class PemesananController extends Controller
 
         $kategoriBaru->refresh();
         if ($kategoriBaru->kuota < $jumlahBaru) {
-            // Batalkan pengembalian kuota lama jika kuota baru tidak cukup
+
             if ($pemesanan->kategori_tiket_id) {
                 KategoriTiket::where('id', $pemesanan->kategori_tiket_id)
                     ->decrement('kuota', $pemesanan->jumlah_tiket);
@@ -118,7 +110,6 @@ class PemesananController extends Controller
         return redirect()->route('tiket.index')->with('success', 'Pemesanan berhasil diperbarui.');
     }
 
-    // DELETE (khusus admin): menghapus pesanan dan mengembalikan kuota tiket ke kategori
     public function destroy($id)
     {
         $pemesanan = Pemesanan::find($id);
@@ -133,7 +124,6 @@ class PemesananController extends Controller
         return redirect()->route('tiket.index')->with('success', 'Pemesanan berhasil dihapus.');
     }
 
-    // Menampilkan halaman pembayaran untuk pesanan milik user yang sedang login
     public function pembayaran($id)
     {
         $pemesanan = Pemesanan::findOrFail($id);
@@ -145,7 +135,6 @@ class PemesananController extends Controller
         return view('pembayaran', compact('pemesanan'));
     }
 
-    // Tahap 1 pembayaran: generate VA / QRIS (status masih 'Pending' menunggu konfirmasi)
     public function prosesPembayaran(Request $request, $id)
     {
         $pemesanan = Pemesanan::findOrFail($id);
@@ -174,7 +163,6 @@ class PemesananController extends Controller
         return redirect()->route('pembayaran.show', $id)->with('show_result', true);
     }
 
-    // Tahap 2 pembayaran: konfirmasi bahwa user sudah membayar -> ubah status jadi 'Berhasil'
     public function konfirmasiPembayaran($id)
     {
         $pemesanan = Pemesanan::findOrFail($id);

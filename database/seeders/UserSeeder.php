@@ -10,7 +10,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Update or create akun admin
+
         User::updateOrCreate(
             ['email' => 'admin@event.com'],
             [
@@ -21,7 +21,6 @@ class UserSeeder extends Seeder
             ]
         );
 
-        // Update or create akun user
         User::updateOrCreate(
             ['email' => 'user@event.com'],
             [

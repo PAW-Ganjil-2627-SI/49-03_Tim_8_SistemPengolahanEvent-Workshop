@@ -1,4 +1,4 @@
-{{-- View kategori.blade.php (khusus Admin): Form tambah/edit dan tabel daftar tipe tiket, harga, kuota, serta benefit. --}}
+
 <!DOCTYPE html>
 <html lang="id">
 <head>

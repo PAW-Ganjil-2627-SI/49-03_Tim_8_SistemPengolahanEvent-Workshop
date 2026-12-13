@@ -13,14 +13,12 @@ class EnsureRole
     {
         $user = $request->user();
 
-        // cek autentikasi (belum login)
         if (!$user) {
             return redirect()->route('login');
         }
 
-        // Cek apakah role user ada di daftar role yang diizinkan
         if (!in_array($user->role, $roles, true)) {
-            // 403 Forbidden, sudah login tapi tidak punya izin
+
             abort(403, 'Kamu tidak punya akses ke halaman ini.');
         }
 

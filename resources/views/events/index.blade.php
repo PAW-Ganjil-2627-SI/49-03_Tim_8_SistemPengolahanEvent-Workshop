@@ -12,6 +12,10 @@
     <a href="{{ route('events.tampil') }}">Data Event</a>
     <a href="{{ route('speakers.home') }}">Pembicara</a>
     <a href="{{ route('peserta.index') }}">Data Peserta</a>
+    <a href="{{ route('tiket.index') }}">Tiket</a>
+    @if (auth()->user()?->is_admin || auth()->user()?->role === 'admin')
+      <a href="{{ route('kategori.index') }}">Kategori Tiket</a>
+    @endif
     @if (auth()->check())
       <form action="{{ route('logout') }}" method="POST" style="display:inline; margin:0;">
         @csrf
@@ -22,7 +26,7 @@
     @endif
   </nav>
   <aside><p>Halo! Temukan berbagai event Teknologi & Bisnis menarik di sini!</p></aside>
-  
+
   <section id="about">
     <article><h2>Masalah</h2><p>Kesulitan mencari informasi event berkualitas & terstruktur.</p></article>
     <article><h2>Solusi</h2><p>Kumpulan Event Teknologi & Bisnis terbaik dengan silabus jelas.</p></article>
@@ -30,7 +34,7 @@
 
   <section id="form-tugas">
     <h2>Tambah Event Baru (Master Event)</h2>
-    
+
     <form action="{{ route('events.store') }}" method="POST">
       @csrf
       <label for="judulInput">Judul Event</label>
@@ -61,7 +65,6 @@
     <ol id="listTugas"></ol>
   </section>
 
-  <!-- Navigasi Halaman -->
   <a href="{{ route('events.index') }}">
       <button type="button">Page 1</button>
   </a>

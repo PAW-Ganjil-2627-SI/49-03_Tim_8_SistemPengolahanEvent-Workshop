@@ -8,9 +8,9 @@
 <body>
 
     <h1>Master Event</h1>
-    
+
     <p>Berikut adalah detail event pilihan untuk Anda.</p>
-    
+
     <h2>Judul Event</h2>
 
     <div>
@@ -18,13 +18,13 @@
     </div>
 
     <p>Masterclass: Membangun Aplikasi</p>
-    
+
     <h2>Kategori</h2>
     <p>Teknologi</p>
 
     <h2>Deskripsi Event</h2>
     <p>Pelajari cara merancang arsitektur perangkat lunak modern dan mengintegrasikan kecerdasan buatan (AI) ke dalam aplikasi secara efisien.</p>
-    
+
     <h2>Silabus</h2>
     <p>1. Pengantar Arsitektur Modern<br>2. Integrasi Model AI<br>3. Studi Kasus & Sesi Tanya Jawab</p>
 
@@ -37,7 +37,6 @@
 
     <p></p>
 
-    <!-- Navigasi Halaman -->
     <a href="{{ route('events.index') }}">
         <button type="button">Page 1</button>
     </a>

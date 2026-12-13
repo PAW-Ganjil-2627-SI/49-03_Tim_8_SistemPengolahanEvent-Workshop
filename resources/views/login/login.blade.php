@@ -15,7 +15,6 @@
                 <div class="card-body p-4">
                     <h4 class="text-center mb-4 fw-bold">Login Aplikasi</h4>
 
-                    {{-- Pesan sukses (misal setelah logout) --}}
                     @if (session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                             {{ session('success') }}
@@ -23,7 +22,6 @@
                         </div>
                     @endif
 
-                    {{-- Pesan error validasi --}}
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <ul class="mb-0 ps-3">
@@ -66,9 +64,6 @@
 
                         <button type="submit" class="btn btn-primary w-100">Masuk</button>
                     </form>
-                    <div class="text-center mt-3">
-                        <a href="{{ route('home') }}" class="text-decoration-none small">&larr; Kembali ke Home</a>
-                    </div>
                 </div>
             </div>
         </div>
