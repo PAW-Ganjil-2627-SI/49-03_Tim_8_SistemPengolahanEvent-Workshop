@@ -82,3 +82,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/api/events', function () {
     return \App\Models\Event::all();
 });
+
+Route::get('/api/peserta', function () {
+    return \App\Models\Peserta::all();
+});
