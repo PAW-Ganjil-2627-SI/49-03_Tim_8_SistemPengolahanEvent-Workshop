@@ -58,3 +58,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/kategori/{id}', [KategoriTiketController::class, 'update'])->name('kategori.update');
     Route::delete('/kategori/{id}', [KategoriTiketController::class, 'destroy'])->name('kategori.destroy');
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/kategori', function () {
+    return \App\Models\KategoriTiket::all();
+});
